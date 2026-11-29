@@ -1,0 +1,30 @@
+import type {
+    ImagePlugin,
+    ImagePluginContext,
+    ImagePluginManifest,
+    ImagePluginResult
+} from "../src/index.js";
+
+const manifest: ImagePluginManifest = {
+    apiVersion: 1,
+    id: "example.reader",
+    name: "Example",
+    main: "index.js",
+    extensions: ["example"]
+};
+const plugin: ImagePlugin = {
+    initialize(context: ImagePluginContext) {
+        void context.python.resolve();
+    },
+    open() {
+        return { width: 1, height: 1, metadata: { Valid: true } };
+    },
+    readMetadata: async () => ({ format: "json", content: "{}" })
+};
+const invalid: ImagePluginResult = {
+    // @ts-expect-error Nested objects belong in raw metadata, not summary fields.
+    metadata: { Invalid: { nested: true } }
+};
+// @ts-expect-error Unsupported manifest API versions must fail at compile time.
+const wrongVersion: ImagePluginManifest = { ...manifest, apiVersion: 2 };
+void [plugin, invalid, wrongVersion];

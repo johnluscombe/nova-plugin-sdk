@@ -1,0 +1,61 @@
+name: SDK CI
+
+on:
+  push:
+  pull_request:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: sdk-ci-${{ github.workflow }}-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  test:
+    name: Build and test (Node ${{ matrix.node }})
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    strategy:
+      fail-fast: false
+      matrix:
+        node: [22, 24]
+
+    steps:
+      - uses: actions/checkout@v6
+
+      - uses: actions/setup-node@v6
+        with:
+          node-version: ${{ matrix.node }}
+          cache: npm
+
+      - name: Install locked dependencies
+        run: npm ci
+
+      - name: Build public declarations
+        run: npm run build
+
+      - name: Check plugin contracts
+        run: npm test
+
+      - uses: actions/setup-python@v6
+        if: matrix.node == 24
+        with:
+          python-version: '3.12'
+
+      - name: Check Python provider contract syntax
+        if: matrix.node == 24
+        run: python -c "import ast, pathlib; ast.parse(pathlib.Path('python/provider.pyi').read_text(encoding='utf8'))"
+
+      - name: Build installable SDK archive
+        run: npm pack
+
+      - name: Upload SDK archive
+        if: matrix.node == 24
+        uses: actions/upload-artifact@v6
+        with:
+          name: nova-plugin-sdk
+          path: nova-plugin-sdk-*.tgz
+          if-no-files-found: error
+          retention-days: 14

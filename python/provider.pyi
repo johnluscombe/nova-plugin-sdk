@@ -1,0 +1,19 @@
+"""Structural Python provider API. No Nova implementation imports are required.
+
+Ship a backend/provider.py and declare sample_kind on its selected reader.
+Optional capabilities are documented in README.md; source arrays remain owned by
+and interpreted by the plugin.
+"""
+from os import PathLike
+from typing import Any, Literal, Protocol
+
+class Reader(Protocol):
+    """A selected source, owned by the host until close()."""
+    sample_kind: Literal["complex", "detected"]
+    def get_data_size_as_tuple(self) -> tuple[tuple[int, int], ...]: ...
+    def read(self, rows: slice, columns: slice, index: int = 0, squeeze: bool = False) -> Any: ...
+    def close(self) -> None: ...
+
+def matches(file_path: str | PathLike[str]) -> bool: ...
+def open_reader(file_path: str | PathLike[str], band: int, max_pixels: int) -> Reader: ...
+def raw_metadata(file_path: str | PathLike[str]) -> dict[str, Any]: ...
