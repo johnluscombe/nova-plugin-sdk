@@ -18,8 +18,9 @@
   "types": "./dist/index.d.ts",
   "scripts": {
     "build": "tsc -p tsconfig.json",
-    "test": "tsc -p tests/tsconfig.json",
-    "prepack": "npm run build"
+    "test": "npm run lint:docs && node --test tests/documentation.test.ts && tsc -p tests/tsconfig.json",
+    "prepack": "npm run build",
+    "lint:docs": "node scripts/check-docs.ts"
   },
   "devDependencies": {
     "typescript": "6.0.3"

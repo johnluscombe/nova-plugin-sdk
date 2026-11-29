@@ -41,3 +41,26 @@ requests. It builds and checks the public contracts on Node 22 and 24, validates
 the Python provider stub's syntax, and packs the SDK. The Node 24 job uploads the
 installable archive as the `nova-plugin-sdk` artifact, retained for 14 days.
 The workflow does not publish packages or require either sibling repository.
+
+## Source organization
+
+`src/index.ts` is the public export entry point. Contracts are grouped into
+`plugin.ts`, `context.ts`, `image.ts`, and focused modules for metadata, axes,
+scaling, color scales, cropping, pixels, slices, regions, histograms, numerical
+export, and ribbon contributions. Cross-module dependencies use type-only imports.
+Consumers should continue importing from `@nova/plugin-sdk`; internal module paths
+are not package exports. This split does not change the public API or introduce
+runtime dependencies.
+
+
+## Documentation style
+
+Document every public type, interface, and member with multiline JSDoc, including
+members of nested object types. Keep documentation lines within 80 characters,
+including indentation and comment markers. Describe units, indexing conventions,
+optional behavior, and capability meaning where relevant. Every function or
+method must document each argument with `@param` and its result with `@returns`,
+including callbacks and functions that return `void`.
+
+`npm run lint:docs` checks these rules. It is also part of `npm test`, so the SDK
+CI workflow checks documentation alongside the existing contract tests.
