@@ -40,5 +40,7 @@ export type {
     RibbonTab,
     PluginRibbon,
     RibbonActionContext,
-    RibbonActionResult
+    RibbonActionResult,
+    PluginFileDialogOptions,
+    PluginFileDialogs
 } from "./ribbon.js";

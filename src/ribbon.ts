@@ -82,6 +82,52 @@ export interface RibbonActionContext {
      * Active scenario path, or null when no scenario file is open.
      */
     scenarioPath: string | null;
+
+    /**
+     * Optional desktop file dialogs available during this action only.
+     */
+    files?: PluginFileDialogs;
+}
+
+/**
+ * File selection preferences supplied by a plugin to the desktop host.
+ */
+export interface PluginFileDialogOptions {
+    /**
+     * Purpose displayed in the native dialog title.
+     */
+    title: string;
+
+    /**
+     * Suggested filename or starting directory.
+     */
+    defaultPath?: string;
+
+    /**
+     * Allowed lowercase suffixes without leading dots.
+     */
+    extensions: string[];
+}
+
+/**
+ * Native file selection services injected into a ribbon action.
+ */
+export interface PluginFileDialogs {
+    /**
+     * Ask the user to select one existing source file.
+     *
+     * @param options - Dialog title, suffix filter, and optional initial path.
+     * @returns Selected absolute path, or null when the user cancels.
+     */
+    open(options: PluginFileDialogOptions): Promise<string | null>;
+
+    /**
+     * Ask the user to select an output destination.
+     *
+     * @param options - Dialog title, suffix filter, and suggested filename.
+     * @returns Selected absolute path, or null when the user cancels.
+     */
+    save(options: PluginFileDialogOptions): Promise<string | null>;
 }
 
 /**
@@ -92,4 +138,9 @@ export interface RibbonActionResult {
      * Optional completion message displayed to the user.
      */
     message?: string;
+
+    /**
+     * Completed product paths to open using the host's normal import flow.
+     */
+    outputFiles?: string[];
 }
