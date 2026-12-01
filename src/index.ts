@@ -40,7 +40,13 @@ export type {
     RibbonTab,
     PluginRibbon,
     RibbonActionContext,
+    RibbonActionImage,
     RibbonActionResult,
     PluginFileDialogOptions,
-    PluginFileDialogs
+    PluginFileDialogs,
+    PluginProductStorage,
+    PluginActionProgress,
+    PluginActionOperation,
+    PluginProcessingChain,
+    PluginProcessingProduct
 } from "./ribbon.js";

@@ -19,7 +19,22 @@ const plugin: ImagePlugin = {
     open() {
         return { width: 1, height: 1, metadata: { Valid: true } };
     },
-    readMetadata: async () => ({ format: "json", content: "{}" })
+    readMetadata: async () => ({ format: "json", content: "{}" }),
+    async executeRibbonAction(_action, context) {
+        const source = await context.files?.open({
+            title: "Source",
+            extensions: ["sicd"]
+        });
+        if (!source) {
+            return;
+        }
+        const output = await context.files?.save({
+            title: "Output",
+            extensions: ["sidd"],
+            defaultPath: "detected.sidd"
+        });
+        return output ? { outputFiles: [output] } : {};
+    }
 };
 const invalid: ImagePluginResult = {
     // @ts-expect-error Nested objects belong in raw metadata, not summary fields.

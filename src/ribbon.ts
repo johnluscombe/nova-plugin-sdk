@@ -22,6 +22,41 @@ export interface RibbonButton {
      * Disable this action when there is no active scenario.
      */
     requiresScenario?: boolean;
+
+    /**
+     * Enable only when the active product has recorded processing history.
+     */
+    requiresProcessingChain?: boolean;
+
+    /**
+     * Enable only for an active image opened by one of these decoder IDs.
+     */
+    sourcePlugins?: string[];
+
+    /**
+     * Show a cancellable progress dialog while this action is running.
+     */
+    progress?: boolean;
+}
+
+/**
+ * Ready source product selected in the active image window.
+ */
+export interface RibbonActionImage {
+    /**
+     * Absolute source product path, independent of its display preview.
+     */
+    path: string;
+
+    /**
+     * Identifier of the decoder that opened the source.
+     */
+    pluginId: string;
+
+    /**
+     * One-based selected channel, image, or band; omitted for selection one.
+     */
+    band?: number;
 }
 
 /**
@@ -84,9 +119,75 @@ export interface RibbonActionContext {
     scenarioPath: string | null;
 
     /**
+     * Ready source from the active image window, or null when unavailable.
+     */
+    activeImage?: RibbonActionImage | null;
+
+    /**
+     * Validated processing history belonging to the active source, if any.
+     */
+    processingChain?: PluginProcessingChain;
+
+    /**
      * Optional desktop file dialogs available during this action only.
      */
     files?: PluginFileDialogs;
+
+    /**
+     * Optional host storage for generated working products opened before Save.
+     */
+    products?: PluginProductStorage;
+
+    /**
+     * Cancellation and progress services for this invocation only.
+     */
+    operation?: PluginActionOperation;
+}
+
+/**
+ * Overall progress of a plugin action.
+ */
+export interface PluginActionProgress {
+    /**
+     * Overall completion percentage from zero to one hundred.
+     */
+    percent: number;
+
+    /**
+     * Description of the work currently being performed.
+     */
+    message: string;
+}
+
+/**
+ * Main-process services for one cancellable plugin operation.
+ */
+export interface PluginActionOperation {
+    /**
+     * Aborted when the user cancels; pass through to long-running services.
+     */
+    signal: AbortSignal;
+
+    /**
+     * Publish overall progress and a description to the operation dialog.
+     *
+     * @param progress - Completed-work estimate and current activity.
+     * @returns No return value.
+     */
+    report(progress: PluginActionProgress): void;
+}
+
+/**
+ * Host-managed working files retained for generated windows and scenarios.
+ */
+export interface PluginProductStorage {
+    /**
+     * Allocate a unique destination without displaying a save dialog.
+     *
+     * @param filename - Plain filename including its output format suffix.
+     * @returns Absolute path in a new directory owned by this action.
+     */
+    allocate(filename: string): Promise<string>;
 }
 
 /**
@@ -135,6 +236,14 @@ export interface PluginFileDialogs {
  */
 export interface RibbonActionResult {
     /**
+     * Optional intermediate products presented in an independent navigator.
+     */
+    processingChain?: PluginProcessingChain;
+    /**
+     * The action was cancelled without opening generated products.
+     */
+    cancelled?: boolean;
+    /**
      * Optional completion message displayed to the user.
      */
     message?: string;
@@ -143,4 +252,44 @@ export interface RibbonActionResult {
      * Completed product paths to open using the host's normal import flow.
      */
     outputFiles?: string[];
+}
+
+/**
+ * A plugin-owned sequence of processing products.
+ */
+export interface PluginProcessingChain {
+    /**
+     * Caption identifying the processing run and its source.
+     */
+    title: string;
+
+    /**
+     * Ordered intermediate and final products available to open.
+     */
+    products: PluginProcessingProduct[];
+}
+
+/**
+ * A selectable product in the processing navigator.
+ */
+export interface PluginProcessingProduct {
+    /**
+     * Stable stage identifier within this chain.
+     */
+    id: string;
+
+    /**
+     * Human-readable stage caption.
+     */
+    title: string;
+
+    /**
+     * Absolute product path opened through the normal image import workflow.
+     */
+    path: string;
+
+    /**
+     * Bounded PNG thumbnail encoded as a data URL.
+     */
+    previewDataUrl: string;
 }

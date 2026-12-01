@@ -21,6 +21,10 @@ export interface PluginPythonRuntime {
  */
 export interface PluginPythonOptions {
     /**
+     * Cancel interpreter preparation or the running Python process.
+     */
+    signal?: AbortSignal;
+    /**
      * Relative requirements file inside the plugin directory; omit to share
      * base Python.
      */
@@ -71,6 +75,14 @@ export interface PluginPythonAPI {
              * Maximum captured stdout/stderr bytes; defaults to 16 MiB.
              */
             maxBuffer?: number;
+
+            /**
+             * Receive decoded stderr chunks for plugin-specific progress.
+             *
+             * @param chunk - Streaming diagnostic text, not necessarily a line.
+             * @returns No return value.
+             */
+            onStderr?: (chunk: string) => void;
         }
     ): Promise<{
         /**

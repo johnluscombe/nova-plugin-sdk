@@ -1,7 +1,7 @@
 # Nova plugin SDK
 
 Public TypeScript contracts for Nova plugin API version 1. This package is private
-and unpublished during extraction. Its version is 0.1.0; API version 1 describes
+and unpublished during extraction. Its prerelease version remains 0.1.0; API version 1 describes
 the manifest protocol, not semantic compatibility across every SDK release.
 
 ```ts
@@ -34,6 +34,53 @@ scientific module's runtime API is not yet independently version-negotiated.
 Host validation remains in Nova in this first extraction. Types improve authoring
 but do not establish trust or validate runtime plugin output.
 
+## Processing actions
+
+The SDK provides optional `RibbonActionContext.files` native file dialogs. Each
+`open()` or `save()` call accepts `PluginFileDialogOptions` and resolves to an
+absolute selected path or `null` on cancellation. Handlers should check service
+availability when supporting older Nova hosts. The host manages native UI;
+plugins own algorithm implementation, settings, and safe output publication.
+
+Return completed absolute paths in `RibbonActionResult.outputFiles` to open
+products through Nova's normal import flow. Mark such ribbon actions with
+`requiresScenario: true`. Existing action handlers returning only `message`
+remain valid; API version 1 is unchanged.
+
+The SDK provides `RibbonActionContext.activeImage` with the opened source path,
+decoder ID, and optional one-based selected band/channel. Declare
+`RibbonButton.sourcePlugins` to enable an action only for the listed active
+decoders. Nova disables incompatible controls and validates source identity
+and selection against opened products before invoking the action. Graphs,
+loading windows, and failed windows do not supply an active source.
+
+The SDK provides optional `context.products.allocate(filename)` for workflows
+that open generated products before the user saves a copy. It returns a unique
+absolute destination in Nova's working-product cache without native dialogs.
+Return the completed path in `outputFiles` to retain and open it. The host
+removes failed and unused allocations; successful products persist across
+sessions so saved scenarios can reopen them. Closing a window does not delete
+the cached source. Plugins should not use native Save dialogs for this flow.
+
+Long actions can declare `progress: true` on their ribbon button. The host
+shows a progress dialog and supplies `context.operation.signal` and
+`context.operation.report({ percent, message })`. Pass the signal to Python
+services to stop preparation and execution on cancellation. Python `run()`
+accepts `onStderr(chunk)` for plugin-owned streaming progress protocols. The
+host waits for workers to exit before discarding incomplete products.
+
+Actions may return a `processingChain` with a title and ordered products
+(`id`, `title`, absolute `path`, and PNG `previewDataUrl`). Nova pins the chain
+in an independent sidebar; selecting a slide opens or focuses that product.
+Only `outputFiles` open automatically. Keep diagnostic files next to the
+allocated native product so they share its lifetime. Thumbnails are bounded to
+512 KB each and chains to 20 products. Stage generation remains plugin-owned.
+
+A plugin can declare a `requiresProcessingChain: true` action to reopen history
+from its own ribbon. The host enables it for products with recorded history and
+supplies the validated chain as `context.processingChain`. Return that chain in
+the action result to display the generic navigator without reprocessing data.
+
 ## Continuous integration
 
 [SDK CI](.github/workflows/ci.yml) runs on pushes, pull requests, and manual
@@ -52,7 +99,6 @@ Consumers should continue importing from `@nova/plugin-sdk`; internal module pat
 are not package exports. This split does not change the public API or introduce
 runtime dependencies.
 
-
 ## Documentation style
 
 Document every public type, interface, and member with multiline JSDoc, including
@@ -64,3 +110,10 @@ including callbacks and functions that return `void`.
 
 `npm run lint:docs` checks these rules. It is also part of `npm test`, so the SDK
 CI workflow checks documentation alongside the existing contract tests.
+
+Until the first GitHub release, keep the SDK package at `0.1.0`. Repack and
+replace the vendored archive when contracts change, and refresh consumer
+lockfile integrity and installed declarations. From the adjacent Nova checkout,
+`npm run sdk:refresh` updates Nova, the plugin example, and SAR Processing when
+those sibling repositories are present. Commit each updated archive and
+lockfile together. Start versioning released SDK changes at the first release.
