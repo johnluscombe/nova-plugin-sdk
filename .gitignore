@@ -3,3 +3,8 @@ node_modules/
 dist/
 *.tgz
 __pycache__/
+
+# Local coverage reports and subprocess data
+/coverage/
+.coverage*
+!.coveragerc

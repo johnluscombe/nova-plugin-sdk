@@ -1,4 +1,8 @@
+<img src="public/icons/nova-sdk.png" alt="Nova Plugin SDK icon" width="96" height="96" />
+
 # Nova plugin SDK
+
+[![Coverage](/../coverage/coverage.svg)](/../coverage/coverage-summary.json)
 
 Public TypeScript contracts for Nova plugin API version 1. This package is private
 and unpublished during extraction. Its prerelease version remains 0.1.0; API version 1 describes
@@ -131,3 +135,17 @@ toolkit. External readers can launch their own provider with this path through
 `context.python`, keeping format-specific code and requirements in the plugin.
 The toolkit worker protocol currently follows the matching Nova prerelease; it
 is not a separately versioned Python SDK.
+
+## Coverage
+
+Run `npm run test:coverage` for HTML, JSON, and LCOV reports under `coverage/`.
+Open `coverage/index.html` for the report links and repository line percentage.
+CI uploads a `repository-coverage` artifact and publishes the README badge from
+successful `main` builds. Pull requests report coverage without publishing badges.
+The first successful CI run creates the `coverage` branch. The badge is a repository-hosted SVG with a relative branch link, so it works
+with private repositories and forks without a public badge service.
+
+The SDK exposes type contracts rather than runtime implementations. Coverage
+measures `scripts/check-docs.ts`, exercised by documentation tests; it does not
+claim runtime coverage for TypeScript interfaces or the Python provider stub.
+Compiler contract checks still run as part of the coverage command.

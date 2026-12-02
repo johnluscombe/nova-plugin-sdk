@@ -1,28 +1,30 @@
 {
-  "name": "@nova/plugin-sdk",
-  "version": "0.1.0",
-  "private": true,
-  "type": "module",
-  "description": "Public contracts for Nova image and ribbon plugins",
-  "files": [
-    "dist",
-    "python",
-    "README.md"
-  ],
-  "exports": {
-    ".": {
-      "types": "./dist/index.d.ts",
-      "import": "./dist/index.js"
+    "name": "@nova/plugin-sdk",
+    "version": "0.1.0",
+    "private": true,
+    "description": "Public contracts for Nova image and ribbon plugins",
+    "files": [
+        "dist",
+        "python",
+        "README.md"
+    ],
+    "type": "module",
+    "types": "./dist/index.d.ts",
+    "exports": {
+        ".": {
+            "types": "./dist/index.d.ts",
+            "import": "./dist/index.js"
+        }
+    },
+    "scripts": {
+        "build": "tsc -p tsconfig.json",
+        "test": "npm run lint:docs && node --test tests/documentation.test.ts && tsc -p tests/tsconfig.json",
+        "prepack": "npm run build",
+        "lint:docs": "node scripts/check-docs.ts",
+        "test:coverage": "node --test tests/coverage/publish.test.ts && node scripts/run-coverage.ts"
+    },
+    "devDependencies": {
+        "c8": "^12.0.0",
+        "typescript": "6.0.3"
     }
-  },
-  "types": "./dist/index.d.ts",
-  "scripts": {
-    "build": "tsc -p tsconfig.json",
-    "test": "npm run lint:docs && node --test tests/documentation.test.ts && tsc -p tests/tsconfig.json",
-    "prepack": "npm run build",
-    "lint:docs": "node scripts/check-docs.ts"
-  },
-  "devDependencies": {
-    "typescript": "6.0.3"
-  }
 }
