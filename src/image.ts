@@ -7,6 +7,11 @@ import type { Scaling } from "./scaling.js";
  */
 export interface ImagePluginResult {
     /**
+     * Plugin-defined product kind used by compatible processing actions.
+     */
+    productType?: string;
+
+    /**
      * Plugin-provided display coordinate choices, independent for each source
      * axis.
      */

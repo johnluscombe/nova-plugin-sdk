@@ -34,6 +34,11 @@ export interface RibbonButton {
     sourcePlugins?: string[];
 
     /**
+     * Restrict this action to the active reader's declared product kinds.
+     */
+    sourceProductTypes?: string[];
+
+    /**
      * Show a cancellable progress dialog while this action is running.
      */
     progress?: boolean;
@@ -43,6 +48,11 @@ export interface RibbonButton {
  * Ready source product selected in the active image window.
  */
 export interface RibbonActionImage {
+    /**
+     * Reader-declared product kind, validated by the host.
+     */
+    productType?: string;
+
     /**
      * Absolute source product path, independent of its display preview.
      */
@@ -97,6 +107,13 @@ export interface RibbonTab {
      * Ordered action groups displayed within this tab.
      */
     groups: RibbonGroup[];
+
+    /**
+     * Show only when an active image matches a source-restricted action in
+     * this tab. Unrestricted actions do not keep a contextual tab visible.
+     * Availability ignores temporary busy and scenario states.
+     */
+    contextual?: boolean;
 }
 
 /**

@@ -121,6 +121,10 @@ export interface ImagePluginContext {
      */
     scientific?: {
         /**
+         * Absolute location of Nova's reusable scientific Python toolkit.
+         */
+        backendDirectory?: string;
+        /**
          * Host-resolved module specifier for the shared scientific factory.
          */
         module: string;

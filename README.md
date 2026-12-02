@@ -117,3 +117,17 @@ lockfile integrity and installed declarations. From the adjacent Nova checkout,
 `npm run sdk:refresh` updates Nova, the plugin example, and SAR Processing when
 those sibling repositories are present. Commit each updated archive and
 lockfile together. Start versioning released SDK changes at the first release.
+
+## Product readers and processing actions
+
+An image reader may return a stable `productType` identifier. Ribbon actions can
+restrict `sourcePlugins` and `sourceProductTypes`; Nova checks the actual opened
+source in both the UI and the host. The action receives that type through
+`activeImage.productType`. This allows one reader plugin to own related formats
+without exposing format-specific logic in Nova components.
+
+`context.scientific.backendDirectory` locates the host's generic Python scientific
+toolkit. External readers can launch their own provider with this path through
+`context.python`, keeping format-specific code and requirements in the plugin.
+The toolkit worker protocol currently follows the matching Nova prerelease; it
+is not a separately versioned Python SDK.
