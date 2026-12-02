@@ -12,6 +12,19 @@ export interface ImagePluginResult {
     productType?: string;
 
     /**
+     * Original local source represented by a configured descriptor. The host
+     * uses it for display names and file properties; operations still target
+     * the opened descriptor path.
+     */
+    sourcePath?: string;
+
+    /**
+     * Small JSON source interpretation persisted with a scenario. This is
+     * separate from transient display settings and never contains samples.
+     */
+    sourceConfiguration?: Record<string, unknown>;
+
+    /**
      * Whether Save may copy this source as a standalone native file. Set
      * false for products requiring companion files; visual exports remain
      * available. Defaults to true.
