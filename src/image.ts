@@ -12,6 +12,13 @@ export interface ImagePluginResult {
     productType?: string;
 
     /**
+     * Whether Save may copy this source as a standalone native file. Set
+     * false for products requiring companion files; visual exports remain
+     * available. Defaults to true.
+     */
+    supportsNativeSave?: boolean;
+
+    /**
      * Plugin-provided display coordinate choices, independent for each source
      * axis.
      */

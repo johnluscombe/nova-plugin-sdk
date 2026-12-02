@@ -297,6 +297,21 @@ export interface ImagePlugin {
     ): SliceData | Promise<SliceData>;
 
     /**
+     * List local companion rasters owned by an annotation or manifest.
+     * During multi-file and ZIP import, Nova retains these files but opens
+     * only the owning product. Return an empty list for other inputs.
+     *
+     * @param filePath - Selected source or extracted archive file.
+     * @param parameters - Read-only settings from the plugin manifest.
+     * @returns Absolute companion paths, directly or in a promise. Nova only
+     * suppresses paths present in the same import batch.
+     */
+    referencedFiles?(
+        filePath: string,
+        parameters: PluginParameters
+    ): string[] | Promise<string[]>;
+
+    /**
      * Optionally probe whether this decoder accepts the selected file before
      * attempting a read.
      *
