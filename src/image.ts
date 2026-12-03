@@ -19,7 +19,7 @@ export interface ImagePluginResult {
     sourcePath?: string;
 
     /**
-     * Small JSON source interpretation persisted with a scenario. This is
+     * Small JSON source interpretation persisted with a workspace. This is
      * separate from transient display settings and never contains samples.
      */
     sourceConfiguration?: Record<string, unknown>;

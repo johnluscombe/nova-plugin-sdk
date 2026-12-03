@@ -41,7 +41,7 @@ export interface ImagePluginManifest {
     apiVersion: 1;
 
     /**
-     * Stable plugin identifier used in saved scenarios.
+     * Stable plugin identifier used in saved workspaces.
      */
     id: string;
 
@@ -349,12 +349,12 @@ export interface ImagePlugin {
     ): ImagePluginResult | Promise<ImagePluginResult>;
 
     /**
-     * Execute a declared plugin action with scenario context and manifest
+     * Execute a declared plugin action with workspace context and manifest
      * parameters.
      *
      * @param actionId - Identifier of the action declared in the plugin ribbon
      * manifest.
-     * @param context - Active scenario context supplied by the host.
+     * @param context - Active workspace context supplied by the host.
      * @param parameters - Read-only settings from the plugin manifest.
      * @returns Optional user feedback, directly or in a promise; void when
      * absent.

@@ -19,9 +19,9 @@ export interface RibbonButton {
     icon?: string;
 
     /**
-     * Disable this action when there is no active scenario.
+     * Disable this action when there is no active workspace.
      */
-    requiresScenario?: boolean;
+    requiresWorkspace?: boolean;
 
     /**
      * Enable only when the active product has recorded processing history.
@@ -111,7 +111,7 @@ export interface RibbonTab {
     /**
      * Show only when an active image matches a source-restricted action in
      * this tab. Unrestricted actions do not keep a contextual tab visible.
-     * Availability ignores temporary busy and scenario states.
+     * Availability ignores temporary busy and workspace states.
      */
     contextual?: boolean;
 }
@@ -131,9 +131,9 @@ export interface PluginRibbon {
  */
 export interface RibbonActionContext {
     /**
-     * Active scenario path, or null when no scenario file is open.
+     * Active workspace path, or null when no workspace file is open.
      */
-    scenarioPath: string | null;
+    workspacePath: string | null;
 
     /**
      * Ready source from the active image window, or null when unavailable.
@@ -195,7 +195,7 @@ export interface PluginActionOperation {
 }
 
 /**
- * Host-managed working files retained for generated windows and scenarios.
+ * Host-managed working files retained for generated windows and workspaces.
  */
 export interface PluginProductStorage {
     /**

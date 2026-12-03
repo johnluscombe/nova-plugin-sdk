@@ -48,7 +48,7 @@ plugins own algorithm implementation, settings, and safe output publication.
 
 Return completed absolute paths in `RibbonActionResult.outputFiles` to open
 products through Nova's normal import flow. Mark such ribbon actions with
-`requiresScenario: true`. Existing action handlers returning only `message`
+`requiresWorkspace: true`. Existing action handlers returning only `message`
 remain valid; API version 1 is unchanged.
 
 The SDK provides `RibbonActionContext.activeImage` with the opened source path,
@@ -63,7 +63,7 @@ that open generated products before the user saves a copy. It returns a unique
 absolute destination in Nova's working-product cache without native dialogs.
 Return the completed path in `outputFiles` to retain and open it. The host
 removes failed and unused allocations; successful products persist across
-sessions so saved scenarios can reopen them. Closing a window does not delete
+sessions so saved workspaces can reopen them. Closing a window does not delete
 the cached source. Plugins should not use native Save dialogs for this flow.
 
 Long actions can declare `progress: true` on their ribbon button. The host
