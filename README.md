@@ -2,6 +2,7 @@
 
 # Nova plugin SDK
 
+[![CI](https://github.com/johnluscombe/nova-plugin-sdk/actions/workflows/ci.yml/badge.svg)](https://github.com/johnluscombe/nova-plugin-sdk/actions/workflows/ci.yml)
 [![Coverage](/../coverage/coverage.svg)](/../coverage/coverage-summary.json)
 
 Public TypeScript contracts for Nova plugin API version 1. This package is private
