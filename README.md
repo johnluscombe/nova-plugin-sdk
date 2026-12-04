@@ -36,6 +36,7 @@ in plugins, while Nova supplies shared UI and analysis infrastructure.
 
 - **Image readers** with structured/raw metadata and optional axes, pixels,
   scaling, slices, regions, histograms, and numerical export.
+- **Settings tabs** with grouped controls, validation, and persisted preferences.
 - **Contextual ribbon tools** enabled for compatible active products.
 - **Processing workflows** with progress, cancellation, cached output products,
   and a navigable processing chain.

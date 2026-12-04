@@ -62,3 +62,18 @@ The toolkit worker protocol currently follows the matching Nova prerelease; it
 is not a separately versioned Python SDK.
 
 See the [public declarations](../src/index.ts) for the full type surface.
+
+## Settings contributions
+
+Declare `ImagePluginManifest.settings` using `PluginSettings`, with ordered tabs,
+groups, and scalar fields. Nova supplies number, toggle, select, text, file, and
+folder controls. It handles validation, persistence, Save, Cancel, and restoring
+active-tab defaults. No plugin-specific renderer components are required.
+
+Field defaults replace matching manifest parameters; saved preferences override
+those defaults. Operation handlers receive the resolved read-only parameters on
+each call. Changes apply to future calls without rerunning `initialize()` or
+changing an in-flight operation's parameter snapshot. Runtime-service keys such
+as `python` are reserved and cannot become editable Settings fields.
+
+See the [manifest example and persistence rules](https://github.com/johnluscombe/nova/blob/main/docs/image-plugins.md#plugin-settings-tabs).

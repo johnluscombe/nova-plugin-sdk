@@ -43,3 +43,45 @@ const invalid: ImagePluginResult = {
 // @ts-expect-error Unsupported manifest API versions must fail at compile time.
 const wrongVersion: ImagePluginManifest = { ...manifest, apiVersion: 2 };
 void [plugin, invalid, wrongVersion];
+
+const settingsManifest: ImagePluginManifest = {
+    ...manifest,
+    settings: {
+        tabs: [
+            {
+                id: "example",
+                label: "Example",
+                groups: [
+                    {
+                        id: "processing",
+                        label: "Processing",
+                        fields: [
+                            {
+                                key: "size",
+                                label: "Size",
+                                type: "number",
+                                default: 128,
+                                min: 64,
+                                integer: true
+                            },
+                            {
+                                key: "keep",
+                                label: "Keep intermediates",
+                                type: "boolean",
+                                default: false
+                            },
+                            {
+                                key: "method",
+                                label: "Method",
+                                type: "select",
+                                default: "hann",
+                                options: [{ label: "Hann", value: "hann" }]
+                            }
+                        ]
+                    }
+                ]
+            }
+        ]
+    }
+};
+void settingsManifest;

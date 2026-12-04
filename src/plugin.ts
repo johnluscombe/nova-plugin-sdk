@@ -1,3 +1,4 @@
+import type { PluginSettings } from "./settings.js";
 import type {
     PluginRibbon,
     RibbonActionContext,
@@ -23,7 +24,8 @@ import type { ImagePluginResult } from "./image.js";
  */
 
 /**
- * Read-only manifest configuration passed to plugin operations; values must be
+ * Resolved manifest defaults and user preferences passed to plugin operations;
+ * values must be
  * JSON scalars.
  */
 export type PluginParameters = Readonly<
@@ -84,6 +86,12 @@ export interface ImagePluginManifest {
      * Plugin-specific settings, such as the Python interpreter path.
      */
     parameters?: PluginParameters;
+
+    /**
+     * Host-rendered settings tabs; values override declared operation
+     * parameters.
+     */
+    settings?: PluginSettings;
 }
 
 /**
@@ -103,7 +111,7 @@ export interface ImagePlugin {
      * Return embedded source metadata without reading image sample arrays.
      *
      * @param filePath - Local source file path supplied by the host.
-     * @param parameters - Read-only settings from the plugin manifest.
+     * @param parameters - Read-only settings resolved by the host.
      * @returns Promise resolving to source metadata text and its
      * representation.
      */
@@ -159,7 +167,7 @@ export interface ImagePlugin {
      * overwrite the source.
      * @param options - Selected quantity, source region, compression, and
      * progress settings.
-     * @param parameters - Read-only settings from the plugin manifest.
+     * @param parameters - Read-only settings resolved by the host.
      * @returns Promise resolving after the numerical output is written.
      */
     exportNumerical?(
@@ -193,7 +201,7 @@ export interface ImagePlugin {
      * @param filePath - Local source file path supplied by the host.
      * @param outputPath - New destination whose extension selects the raster
      * encoding.
-     * @param parameters - Read-only settings from the plugin manifest.
+     * @param parameters - Read-only settings resolved by the host.
      * @param scaling - Requested scalar representation; omit to use the source
      * default.
      * @param colorScale - Optional clipping limits and palette in source
@@ -216,7 +224,7 @@ export interface ImagePlugin {
      * source product.
      * @param selection - Validated source-pixel rectangle, including original
      * image dimensions.
-     * @param parameters - Read-only settings from the plugin manifest.
+     * @param parameters - Read-only settings resolved by the host.
      * @returns Promise resolving to the crop path directly inside directory;
      * never overwrite the source.
      */
@@ -233,7 +241,7 @@ export interface ImagePlugin {
      * @param filePath - Local source file path supplied by the host.
      * @param polygon - Validated closed region expressed in source pixel-edge
      * coordinates.
-     * @param parameters - Read-only settings from the plugin manifest.
+     * @param parameters - Read-only settings resolved by the host.
      * @param scaling - Requested scalar representation; omit to use the source
      * default.
      * @param peakPower - Sampled whole-image power reference for relative-power
@@ -257,7 +265,7 @@ export interface ImagePlugin {
      * @param row - Zero-based source row, independent of preview dimensions.
      * @param column - Zero-based source column, independent of preview
      * dimensions.
-     * @param parameters - Read-only settings from the plugin manifest.
+     * @param parameters - Read-only settings resolved by the host.
      * @param scaling - Requested scalar representation; omit to use the source
      * default.
      * @param peakPower - Sampled whole-image power reference for relative-power
@@ -282,7 +290,7 @@ export interface ImagePlugin {
      * @param orientation - Horizontal for a source row, or vertical for a
      * source column.
      * @param index - Zero-based source row or column selected by orientation.
-     * @param parameters - Read-only settings from the plugin manifest.
+     * @param parameters - Read-only settings resolved by the host.
      * @param scaling - Requested scalar representation; omit to use the source
      * default.
      * @returns Ordered source-index samples and labels, directly or in a
@@ -302,7 +310,7 @@ export interface ImagePlugin {
      * only the owning product. Return an empty list for other inputs.
      *
      * @param filePath - Selected source or extracted archive file.
-     * @param parameters - Read-only settings from the plugin manifest.
+     * @param parameters - Read-only settings resolved by the host.
      * @returns Absolute companion paths, directly or in a promise. Nova only
      * suppresses paths present in the same import batch.
      */
@@ -316,7 +324,7 @@ export interface ImagePlugin {
      * attempting a read.
      *
      * @param filePath - Local source file path supplied by the host.
-     * @param parameters - Read-only settings from the plugin manifest.
+     * @param parameters - Read-only settings resolved by the host.
      * @returns Whether this decoder accepts the source, directly or in a
      * promise.
      */
@@ -330,7 +338,7 @@ export interface ImagePlugin {
      * this file and scaling.
      *
      * @param filePath - Local source file path supplied by the host.
-     * @param parameters - Read-only settings from the plugin manifest.
+     * @param parameters - Read-only settings resolved by the host.
      * @param scaling - Requested scalar representation; omit to use the source
      * default.
      * @param colorScale - Optional source-unit clipping limits and ordered
@@ -355,7 +363,7 @@ export interface ImagePlugin {
      * @param actionId - Identifier of the action declared in the plugin ribbon
      * manifest.
      * @param context - Active workspace context supplied by the host.
-     * @param parameters - Read-only settings from the plugin manifest.
+     * @param parameters - Read-only settings resolved by the host.
      * @returns Optional user feedback, directly or in a promise; void when
      * absent.
      */

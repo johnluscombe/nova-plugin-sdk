@@ -50,3 +50,11 @@ export type {
     PluginProcessingChain,
     PluginProcessingProduct
 } from "./ribbon.js";
+export type {
+    PluginSettingValue,
+    PluginSettingOption,
+    PluginSettingField,
+    PluginSettingsGroup,
+    PluginSettingsTab,
+    PluginSettings
+} from "./settings.js";
