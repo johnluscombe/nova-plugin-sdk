@@ -58,3 +58,10 @@ export type {
     PluginSettingsTab,
     PluginSettings
 } from "./settings.js";
+
+export type {
+    PluginActionValues,
+    PluginActionPreview,
+    PluginActionDialog,
+    PluginActionDialogs
+} from "./action-dialog.js";

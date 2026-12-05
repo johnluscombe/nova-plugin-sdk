@@ -94,3 +94,15 @@ Until the first release, refresh the vendored `0.1.0` archive and lockfile toget
 
 The coverage badge measures the documentation checker. TypeScript interfaces and
 the Python stub are checked by contract/syntax tests, not runtime line coverage.
+
+### Per-action configuration
+
+Ribbon actions can use `context.dialogs.configure(dialog, preview)` to ask for
+run-specific options. The dialog reuses the declarative Settings field schema,
+but does not persist values. Its preview callback receives validated scalar
+values and a boolean indicating whether the user requested a calculated image.
+Return plain-text `summary` and optionally a bounded PNG `imageDataUrl`.
+The promise returns confirmed values or `null` on cancellation. Long-running
+preview callbacks should pass `context.operation.signal` to subprocess services.
+Nova renders the generic form; product-specific fields and calculations remain
+in the plugin. A missing `dialogs` service means an older Nova host is in use.

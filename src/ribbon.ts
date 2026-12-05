@@ -1,3 +1,4 @@
+import type { PluginActionDialogs } from "./action-dialog.js";
 /**
  * A declared plugin action; its identifier is passed to the plugin action
  * handler.
@@ -130,6 +131,11 @@ export interface PluginRibbon {
  * Host context supplied when invoking a plugin ribbon action.
  */
 export interface RibbonActionContext {
+    /**
+     * Per-run forms and previews, without modifying saved preferences.
+     */
+    dialogs?: PluginActionDialogs;
+
     /**
      * Active workspace path, or null when no workspace file is open.
      */
